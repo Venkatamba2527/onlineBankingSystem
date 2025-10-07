@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Online Banking System</title>
+</head>
+<body>
+<h1>Accounts</h1>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Account Number</th>
+        <th>Name</th>
+        <th>Balance</th>
+        <th>Actions</th>
+    </tr>
+    <tr th:each="account : ${accounts}">
+        <td th:text="${account.id}"></td>
+        <td th:text="${account.accountNumber}"></td>
+        <td th:text="${account.accountHolderName}"></td>
+        <td th:text="${account.balance}"></td>
+        <td><a th:href="@{/accounts/{id}(id=${account.id})}">Details</a></td>
+    </tr>
+</table>
+<a href="/create-account">Create New Account</a>
+<a href="/logout">Logout</a>
+</body>
+</html>
